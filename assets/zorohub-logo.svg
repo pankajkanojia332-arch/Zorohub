@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 100" role="img" aria-labelledby="title">
+  <title id="title">Zoro Hub</title>
+  <defs>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6ffe3"/>
+      <stop offset=".48" stop-color="#00ff9d"/>
+      <stop offset="1" stop-color="#00bb79"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke="#00ff9d" stroke-width="1.5" opacity=".48" filter="url(#glow)">
+    <path d="M3 19h35L18 31h31"/>
+    <path d="M0 49h32L15 61h27"/>
+    <path d="M5 78h28L22 89h25"/>
+  </g>
+  <path d="M17 15h83L88 31H57l32 19-12 16H47L34 84H11l18-25h30L32 41l12-16H9z" fill="url(#neon)" filter="url(#glow)"/>
+  <path d="m31 41 28 17" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+  <text x="119" y="62" fill="#f3f7f5" font-family="Orbitron,Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="2">ZORO <tspan fill="#ffc94d">HUB</tspan></text>
+</svg>
