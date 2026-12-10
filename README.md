@@ -36,4 +36,8 @@ The admin dashboard can add/delete products and upload product photos to the
 `product-images` Supabase Storage bucket. Public storefront products are loaded
 from `/api/public/products`.
 
+Customer checkout requires a verified Gmail and verified Indian phone number.
+Supabase Auth must have email OTP enabled and a phone SMS provider (for example,
+Twilio) configured. The account page sends a Gmail OTP first, then a phone OTP.
+
 Never expose `RAZORPAY_KEY_SECRET` or `SUPABASE_SERVICE_ROLE_KEY` in `assets/config.js`.

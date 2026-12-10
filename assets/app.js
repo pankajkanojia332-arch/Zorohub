@@ -412,7 +412,7 @@ function renderProductPage() {
       <p><strong>Size:</strong> ${escapeHTML(item.size)} · <strong>Material:</strong> ${escapeHTML(item.material)} · <strong>Weight:</strong> ${escapeHTML(item.weight)}</p>
       <p class="muted">Cash on Delivery • 7-Day Replacement</p>
       <button class="btn" data-add="${escapeHTML(item.id)}">Add to cart</button>
-      <a class="btn alt" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hi, I want to order ${item.name}`)}">Order on WhatsApp</a>
+      <a class="btn alt" href="account.html?return=cart">Verify Gmail &amp; phone to order</a>
     </div>
   </div>`;
   $("#prod").setAttribute("data-reveal", "");
@@ -437,14 +437,12 @@ function renderCart() {
     return;
   }
   let total = 0;
-  let message = "Hi ZoroHub, I want to order:%0A";
   element.innerHTML = ids.map(id => {
     const item = P.find(productItem => productItem.id === id);
     if (!item) return "";
     total += item.price * items[id];
-    message += encodeURIComponent(`${item.name} x${items[id]}`) + "%0A";
     return `<div class="line"><span>${escapeHTML(item.name)} × ${items[id]}</span><span>${inr(item.price * items[id])} <button class="link" data-rm="${escapeHTML(id)}">Remove</button></span></div>`;
-  }).join("") + `<p class="total">Total: ${inr(total)}</p><a class="btn" href="https://wa.me/${WA}?text=${message}${encodeURIComponent(`Total: ${inr(total)}`)}">Place order on WhatsApp (COD)</a>`;
+  }).join("") + `<p class="total">Total: ${inr(total)}</p>`;
 }
 renderCart();
 

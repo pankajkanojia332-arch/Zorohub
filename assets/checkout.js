@@ -33,10 +33,22 @@
     }
 
     const customer = Object.fromEntries(new FormData(form).entries());
+    const rawPhone = String(customer.phone || "").replace(/[^\d+]/g, "");
+    customer.phone = rawPhone.startsWith("+") ? rawPhone : `+91${rawPhone}`;
     const session = window.ZOROHUB_SUPABASE
       ? await window.ZOROHUB_SUPABASE.auth.getSession()
       : null;
-    const token = session && session.data.session ? session.data.session.access_token : "";
+    const activeSession = session && session.data.session;
+    if (!activeSession || !activeSession.user.phone_confirmed_at) {
+      showStatus("Login and phone verification are required before payment.", true);
+      const loginLink = document.createElement("a");
+      loginLink.className = "btn";
+      loginLink.href = "account.html?return=cart";
+      loginLink.textContent = "Verify Gmail & phone";
+      status.append(document.createElement("br"), loginLink);
+      return;
+    }
+    const token = activeSession.access_token;
 
     try {
       const response = await fetch(`${config.apiBase}/api/create-order`, {

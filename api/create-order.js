@@ -13,6 +13,17 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 400, { error: "Complete customer details are required" });
     }
     const user = await userFromToken(bearerToken(req));
+    if (!user || !user.phone_confirmed_at) {
+      return sendJson(res, 401, { error: "Gmail and phone verification required" });
+    }
+    if (String(customer.email).toLocaleLowerCase() !== String(user.email).toLocaleLowerCase()) {
+      return sendJson(res, 400, { error: "Checkout email must match your verified Gmail" });
+    }
+    const rawPhone = String(customer.phone || "").replace(/[^\d+]/g, "");
+    const normalizedPhone = rawPhone.startsWith("+") ? rawPhone : `+91${rawPhone}`;
+    if (normalizedPhone !== String(user.phone || "")) {
+      return sendJson(res, 400, { error: "Checkout phone must match your verified phone" });
+    }
     const razorpayOrder = await createRazorpayOrder(total, `zoro-${Date.now()}`);
     await supabaseFetch("/rest/v1/orders", {
       method: "POST",

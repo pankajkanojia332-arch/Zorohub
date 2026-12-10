@@ -7,15 +7,19 @@
   <div class="account-grid">
     <div class="account-panel">
       <form id="login-form" class="stack">
-        <h2>Login</h2><label for="login-email">Email</label><input id="login-email" name="email" type="email" required>
-        <label for="login-password">Password</label><input id="login-password" name="password" type="password" required minlength="8">
-        <button class="btn">Login</button><button id="show-signup" class="link" type="button">Create an account</button>
+        <h2>Verify Gmail &amp; phone</h2>
+        <p class="muted">Browse products freely. Login and OTP verification are required only when placing an order.</p>
+        <label for="login-email">Gmail address</label><input id="login-email" name="email" type="email" required>
+        <label for="login-phone">Phone number</label><input id="login-phone" name="phone" type="tel" inputmode="tel" required placeholder="+91XXXXXXXXXX">
+        <button class="btn" type="submit">Send Gmail OTP</button>
       </form>
-      <form id="signup-form" class="stack" hidden>
-        <h2>Create account</h2><label for="signup-name">Name</label><input id="signup-name" name="name" required>
-        <label for="signup-email">Email</label><input id="signup-email" name="email" type="email" required>
-        <label for="signup-password">Password</label><input id="signup-password" name="password" type="password" required minlength="8">
-        <button class="btn">Create account</button><button id="show-login" class="link" type="button">Already have an account?</button>
+      <form id="email-otp-form" class="stack" hidden>
+        <h2>Verify Gmail</h2><label for="email-otp">Gmail OTP</label><input id="email-otp" name="token" inputmode="numeric" pattern="[0-9]{6}" required>
+        <button class="btn" type="submit">Verify Gmail OTP</button>
+      </form>
+      <form id="phone-otp-form" class="stack" hidden>
+        <h2>Verify phone</h2><label for="phone-otp">Phone OTP</label><input id="phone-otp" name="token" inputmode="numeric" pattern="[0-9]{6}" required>
+        <button class="btn" type="submit">Verify phone OTP</button>
       </form>
       <button id="logout" class="btn alt" hidden>Logout</button>
     </div>
