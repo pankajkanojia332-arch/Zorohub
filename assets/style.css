@@ -16,7 +16,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-html, body, * { cursor: auto !important; }
+html, body, * { cursor: default !important; }
 a, button, input, textarea, select, summary, label { cursor: pointer !important; }
 .cursor-glow { display: none !important; }
 body {
