@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZoroHub Admin</title><link rel="stylesheet" href="assets/style.css?v=3"><link rel="stylesheet" href="assets/admin.css?v=3"></head><body class="admin-body">
+<main class="admin-shell">
+  <section class="admin-login"><h1>ZoroHub Admin</h1><p id="admin-status" aria-live="polite"></p>
+    <form id="admin-login" class="stack"><label for="admin-email">Admin email</label><input id="admin-email" name="email" type="email" required>
+      <label for="admin-password">Password</label><input id="admin-password" name="password" type="password" required minlength="8"><button class="btn">Login</button>
+    </form>
+  </section>
+  <section id="admin-dashboard" class="admin-dashboard" hidden>
+    <div class="admin-top"><h1>Dashboard</h1><button id="admin-logout" class="btn alt">Logout</button></div>
+    <div class="admin-metrics">
+      <article><span>Orders</span><strong id="metric-orders">0</strong></article>
+      <article><span>Paid</span><strong id="metric-paid">0</strong></article>
+      <article><span>Revenue</span><strong id="metric-revenue">₹0.00</strong></article>
+      <article><span>Customers</span><strong id="metric-customers">0</strong></article>
+      <article><span>Products</span><strong id="metric-products">0</strong></article>
+    </div>
+    <h2>Products</h2>
+    <div class="admin-product-layout">
+      <form id="product-form" class="admin-product-form stack">
+        <input name="id" required placeholder="Product id (unique)">
+        <input name="name" required placeholder="Product name">
+        <select name="category" required>
+          <option value="">Choose category</option>
+          <option value="phone-accessories">Phone Accessories</option>
+          <option value="chargers-cables">Chargers & Cables</option>
+          <option value="earbuds-earphones">Earbuds & Earphones</option>
+          <option value="headphones">Headphones</option>
+          <option value="laptop-accessories">Laptop Accessories</option>
+          <option value="car-desk">Car & Desk</option>
+        </select>
+        <input name="connector" placeholder="Connector (USB-C, Bluetooth, N/A)">
+        <input name="price" type="number" min="0" step="0.01" required placeholder="Price in INR">
+        <input name="compatibleWith" required placeholder="Compatible brands, comma separated">
+        <textarea name="description" rows="3" placeholder="Product description"></textarea>
+        <input name="size" placeholder="Size">
+        <input name="material" placeholder="Material">
+        <input name="weight" placeholder="Weight">
+        <label for="product-image">Product photo</label><input id="product-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+        <label><input name="bestSeller" type="checkbox"> Best seller</label>
+        <button class="btn" type="submit">Save product</button>
+      </form>
+      <div class="admin-table-wrap"><table><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Best seller</th><th>Action</th></tr></thead><tbody id="products-table"></tbody></table></div>
+    </div>
+    <h2>Orders</h2><div class="admin-table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Payment</th><th>Fulfillment</th><th>Amount</th><th>Method</th><th>Created</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+    <h2>Customer logins</h2><div class="admin-table-wrap"><table><thead><tr><th>Email</th><th>Name</th><th>Last login</th><th>Created</th></tr></thead><tbody id="customers-table"></tbody></table></div>
+  </section>
+</main>
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/admin.js?v=3"></script></body></html>

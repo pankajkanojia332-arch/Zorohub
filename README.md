@@ -13,3 +13,27 @@ Static storefront (HTML/CSS/JS) - no build step needed.
 - Theme and responsive layout: `assets/style.css`; the original SVG brand mark and abstract product art are in `assets/`.
 - Orbitron and Inter load from Google Fonts, with local system-font fallbacks.
 - Policy pages: draft hain, live karne se pehle review karo.
+
+## Razorpay, accounts and admin dashboard
+
+The static storefront is hosted on GitHub Pages. Secure payments and admin/customer data require a serverless backend.
+
+1. Create a Supabase project and run `supabase-schema.sql`.
+2. Create a Vercel project from this repository and add these environment variables:
+   - `RAZORPAY_KEY_ID`
+   - `RAZORPAY_KEY_SECRET`
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `ADMIN_EMAILS` (comma-separated admin emails)
+3. Set `assets/config.js` values:
+   - `apiBase`: deployed Vercel API URL
+   - `supabaseUrl`: Supabase project URL
+   - `supabaseAnonKey`: Supabase anon/public key
+4. Create the admin account in Supabase Auth and add its email to `ADMIN_EMAILS`.
+5. Open `/admin.html` for the dashboard and `/account.html` for customer login/orders.
+
+The admin dashboard can add/delete products and upload product photos to the
+`product-images` Supabase Storage bucket. Public storefront products are loaded
+from `/api/public/products`.
+
+Never expose `RAZORPAY_KEY_SECRET` or `SUPABASE_SERVICE_ROLE_KEY` in `assets/config.js`.

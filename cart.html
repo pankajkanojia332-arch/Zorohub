@@ -1,9 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cart | ZoroHub</title><meta name="description" content="ZoroHub - Smart finds for your everyday life. Trendy mobile accessories and car & desk accessories delivered across India."><link rel="stylesheet" href="assets/style.css?v=3"></head><body>
 <header class="top"><a class="logo" href="index.html">ZoroHub</a><nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="cart" href="cart.html">Cart <span id="cc">0</span></a></header>
-<main><section class="wrap cart-page"><p class="eyebrow">YOUR PICKS // READY WHEN YOU ARE</p><h1>Your Cart</h1><div id="cart" class="cart-content"></div></section></main>
+<main><section class="wrap cart-page"><p class="eyebrow">YOUR PICKS // READY WHEN YOU ARE</p><h1>Your Cart</h1><div id="cart" class="cart-content"></div>
+<section class="checkout-panel"><h2>Secure checkout</h2><p class="muted">Pay with UPI, credit/debit card or netbanking through Razorpay.</p>
+<form id="checkout-form" class="stack">
+  <div class="checkout-grid"><label for="checkout-name">Full name</label><input id="checkout-name" name="name" required>
+  <label for="checkout-email">Email</label><input id="checkout-email" name="email" type="email" required>
+  <label for="checkout-phone">Phone</label><input id="checkout-phone" name="phone" inputmode="tel" required>
+  <label for="checkout-address">Address</label><textarea id="checkout-address" name="address" rows="3" required></textarea>
+  <label for="checkout-city">City</label><input id="checkout-city" name="city" required>
+  <label for="checkout-state">State</label><input id="checkout-state" name="state" required>
+  <label for="checkout-pincode">Pincode</label><input id="checkout-pincode" name="pincode" inputmode="numeric" pattern="[0-9]{6}" required></div>
+  <button class="btn" type="submit">Pay securely with Razorpay</button><p id="checkout-status" class="checkout-status" aria-live="polite"></p>
+</form></section></section></main>
 <footer><div class="fg"><div><h4>ZoroHub</h4><p>Smart finds for your everyday life. Trendy mobile accessories and car &amp; desk accessories delivered across India.</p><p><a href="https://instagram.com/zorohub">@zorohub</a></p></div>
 <div><h4>Quick Links</h4><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
 <div><h4>Policies</h4><a href="faq.html">FAQ</a><a href="shipping-policy.html">Shipping Policy</a><a href="return-policy.html">Return &amp; Replacement</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div>
 <p class="copy">© 2026 Zoro Hub. All rights reserved. Made in India 🇮🇳</p></footer>
-<script src="assets/app.js?v=3"></script></body></html>
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="assets/app.js?v=3"></script>
+<script src="assets/checkout.js?v=3"></script></body></html>

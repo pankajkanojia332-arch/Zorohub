@@ -27,7 +27,7 @@ const product = (id, name, category, connector, price, compatibleWith, descripti
   image: categoryImages[category] || "assets/product-visual.svg",
   bestSeller
 });
-const P = [
+let P = [
   product("shockproof-phone-case", "Shockproof Phone Case", "phone-accessories", "N/A", 249, ["Apple", "Samsung", "OnePlus", "Xiaomi"], "A slim, impact-absorbing case with raised edges for everyday protection.", "Multiple phone sizes", "TPU", "45 g", true),
   product("adjustable-phone-stand", "Adjustable Phone Stand", "phone-accessories", "N/A", 279, ["Apple", "Samsung", "Google Pixel", "OnePlus"], "Sturdy, adjustable stand for desk, video calls and streaming.", "Adjustable", "Aluminum alloy", "120 g", true),
   product("privacy-screen-guard", "Privacy Screen Guard", "phone-accessories", "N/A", 699, ["Apple", "Samsung", "Xiaomi", "Google Pixel"], "A scratch-resistant screen protector with a privacy viewing filter.", "Multiple phone sizes", "Tempered glass", "35 g", false),
@@ -54,6 +54,38 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
 const categoryName = id => (categories.find(category => category.id === id) || {}).name || id;
+const normalizeRemoteProduct = product => ({
+  id: product.id,
+  name: product.name,
+  category: product.category,
+  brand: "ZoroHub",
+  connector: product.connector || "N/A",
+  price: Number(product.price),
+  compatibleWith: Array.isArray(product.compatible_with) ? product.compatible_with : [],
+  description: product.description || "",
+  size: product.size || "",
+  material: product.material || "",
+  weight: product.weight || "",
+  image: product.image_url || categoryImages[product.category] || "assets/product-visual.svg",
+  bestSeller: Boolean(product.best_seller)
+});
+
+async function loadRemoteProducts() {
+  const config = window.ZOROHUB_CONFIG || {};
+  if (!config.apiBase) return false;
+  try {
+    const response = await fetch(`${config.apiBase}/api/public/products`);
+    const contentType = response.headers.get("content-type") || "";
+    if (!response.ok || !contentType.includes("application/json")) return false;
+    const data = await response.json();
+    if (!response.ok || !Array.isArray(data.products)) throw new Error(data.error || "Unable to load products");
+    P = data.products.map(normalizeRemoteProduct);
+    return true;
+  } catch (error) {
+    console.warn("Using the built-in product catalog.", error);
+    return false;
+  }
+}
 const cart = () => {
   try { return JSON.parse(localStorage.getItem("zc") || "{}"); }
   catch (error) { return {}; }
@@ -123,7 +155,7 @@ function installHeader() {
     <nav class="menu-links" aria-label="Product categories">
       ${categories.map(category => `<a href="shop.html?category=${encodeURIComponent(category.id)}"><span>${escapeHTML(category.name)}</span><b aria-hidden="true">↗</b></a>`).join("")}
     </nav>
-    <div class="menu-meta"><a href="about.html">About ZoroHub</a><a href="contact.html">Contact</a><a href="cart.html">Your cart</a></div>`;
+    <div class="menu-meta"><a href="account.html">My account</a><a href="about.html">About ZoroHub</a><a href="contact.html">Contact</a><a href="cart.html">Your cart</a></div>`;
   const backdrop = document.createElement("div");
   backdrop.className = "menu-backdrop";
   backdrop.setAttribute("aria-hidden", "true");
@@ -326,9 +358,13 @@ document.addEventListener("click", event => {
 count();
 installHeader();
 const q = new URLSearchParams(location.search);
-const best = $("#best");
-if (best) best.innerHTML = P.filter(item => item.bestSeller).map(card).join("");
-if (best) initTilt();
+function renderBestProducts() {
+  const best = $("#best");
+  if (!best) return;
+  best.innerHTML = P.filter(item => item.bestSeller).map(card).join("");
+  initTilt();
+}
+renderBestProducts();
 
 if ($("#list")) {
   $("#filters").innerHTML = [
@@ -355,7 +391,8 @@ if ($("#list")) {
   window.addEventListener("popstate", renderShop);
 }
 
-if ($("#prod")) {
+function renderProductPage() {
+  if (!$("#prod")) return;
   const item = P.find(productItem => productItem.id === q.get("id")) || P[0];
   document.title = `${item.name} | ZoroHub`;
   $("#prod").innerHTML = `<div class="pd">
@@ -381,6 +418,14 @@ if ($("#prod")) {
   $("#prod").setAttribute("data-reveal", "");
   initTilt();
 }
+renderProductPage();
+
+loadRemoteProducts().then(loaded => {
+  if (!loaded) return;
+  renderBestProducts();
+  if ($("#list")) renderShop();
+  renderProductPage();
+});
 
 function renderCart() {
   const element = $("#cart");

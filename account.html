@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Account | ZoroHub</title><link rel="stylesheet" href="assets/style.css?v=3"></head><body>
+<header class="top"><a class="logo" href="index.html">ZoroHub</a><nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="cart" href="cart.html">Cart <span id="cc">0</span></a></header>
+<main><section class="wrap account-page">
+  <p class="eyebrow">CUSTOMER ACCOUNT</p><h1>Your ZoroHub account</h1>
+  <p id="auth-status" class="lead" aria-live="polite"></p>
+  <div class="account-grid">
+    <div class="account-panel">
+      <form id="login-form" class="stack">
+        <h2>Login</h2><label for="login-email">Email</label><input id="login-email" name="email" type="email" required>
+        <label for="login-password">Password</label><input id="login-password" name="password" type="password" required minlength="8">
+        <button class="btn">Login</button><button id="show-signup" class="link" type="button">Create an account</button>
+      </form>
+      <form id="signup-form" class="stack" hidden>
+        <h2>Create account</h2><label for="signup-name">Name</label><input id="signup-name" name="name" required>
+        <label for="signup-email">Email</label><input id="signup-email" name="email" type="email" required>
+        <label for="signup-password">Password</label><input id="signup-password" name="password" type="password" required minlength="8">
+        <button class="btn">Create account</button><button id="show-login" class="link" type="button">Already have an account?</button>
+      </form>
+      <button id="logout" class="btn alt" hidden>Logout</button>
+    </div>
+    <div class="account-panel"><h2>My orders</h2><div id="customer-orders"></div></div>
+  </div>
+</section></main>
+<footer><p class="copy">© 2026 Zoro Hub. All rights reserved.</p></footer>
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/app.js?v=3"></script>
+<script src="assets/account.js?v=3"></script></body></html>
