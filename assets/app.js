@@ -1,10 +1,10 @@
 const categories = [
-  { id: "phone-accessories", name: "Phone Accessories" },
-  { id: "chargers-cables", name: "Chargers & Cables" },
-  { id: "earbuds-earphones", name: "Earbuds & Earphones" },
-  { id: "headphones", name: "Headphones" },
-  { id: "laptop-accessories", name: "Laptop Accessories" },
-  { id: "car-desk", name: "Car & Desk" }
+  { id: "phone-accessories", name: "Phone Accessories", image: "assets/category-phone.svg" },
+  { id: "chargers-cables", name: "Chargers & Cables", image: "assets/category-cables.svg" },
+  { id: "earbuds-earphones", name: "Earbuds & Earphones", image: "assets/category-earbuds.svg" },
+  { id: "headphones", name: "Headphones", image: "assets/category-headphones.svg" },
+  { id: "laptop-accessories", name: "Laptop Accessories", image: "assets/category-laptop.svg" },
+  { id: "car-desk", name: "Car & Desk", image: "assets/category-car.svg" }
 ];
 const brands = ["Apple", "Samsung", "OnePlus", "Xiaomi", "Realme", "Vivo", "Oppo", "Google Pixel", "boAt", "JBL", "Sony", "Noise", "Dell", "HP", "Lenovo", "Asus", "Acer"];
 const connectors = ["USB-C", "Lightning", "Micro-USB", "3.5mm", "Bluetooth"];
@@ -21,9 +21,10 @@ const productIcons = {
   "laptop-accessories": "💻",
   "car-desk": "🚘"
 };
+const categoryImages = Object.fromEntries(categories.map(category => [category.id, category.image]));
 const product = (id, name, category, connector, price, compatibleWith, description, size, material, weight, bestSeller) => ({
   id, name, category, brand: "ZoroHub", connector, price, compatibleWith, description, size, material, weight,
-  image: "assets/product-visual.svg",
+  image: categoryImages[category] || "assets/product-visual.svg",
   bestSeller
 });
 const P = [
@@ -74,8 +75,7 @@ const add = id => {
 const card = item => `<article class="card prod">
   <a href="product.html?id=${encodeURIComponent(item.id)}" class="prod-link">
     <div class="product-visual">
-      <img src="${escapeHTML(item.image)}" alt="" aria-hidden="true" loading="lazy">
-      <span class="product-glyph" aria-hidden="true">${productIcons[item.category] || "✦"}</span>
+      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
       <span class="product-visual-tag">ZH / ${escapeHTML(item.category.toUpperCase())}</span>
     </div>
     <p class="product-category">${escapeHTML(categoryName(item.category))}</p>
@@ -91,6 +91,15 @@ function installHeader() {
   const nav = header && $("nav");
   if (!header || !nav) return;
 
+  const menuToggle = document.createElement("button");
+  menuToggle.className = "menu-toggle";
+  menuToggle.type = "button";
+  menuToggle.setAttribute("aria-label", "Open navigation menu");
+  menuToggle.setAttribute("aria-controls", "site-menu");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.innerHTML = `<span></span><span></span><span></span>`;
+  header.insertBefore(menuToggle, header.firstChild);
+
   const logo = $(".logo");
   if (logo) {
     logo.setAttribute("aria-label", "Zoro Hub home");
@@ -100,6 +109,44 @@ function installHeader() {
   nav.innerHTML = categories.map(category =>
     `<a href="shop.html?category=${encodeURIComponent(category.id)}">${escapeHTML(category.name)}</a>`
   ).join("");
+
+  const drawer = document.createElement("aside");
+  drawer.className = "menu-drawer";
+  drawer.id = "site-menu";
+  drawer.setAttribute("aria-label", "ZoroHub navigation");
+  drawer.setAttribute("aria-hidden", "true");
+  drawer.innerHTML = `<div class="menu-drawer-top">
+      <a class="menu-drawer-logo" href="index.html" aria-label="ZoroHub home"><img src="assets/zorohub-logo.svg" alt="ZoroHub"></a>
+      <button class="menu-close" type="button" aria-label="Close navigation menu">×</button>
+    </div>
+    <div class="menu-feature"><img src="assets/menu-feature.svg" alt="ZoroHub everyday tech accessories"></div>
+    <nav class="menu-links" aria-label="Product categories">
+      ${categories.map(category => `<a href="shop.html?category=${encodeURIComponent(category.id)}"><span>${escapeHTML(category.name)}</span><b aria-hidden="true">↗</b></a>`).join("")}
+    </nav>
+    <div class="menu-meta"><a href="about.html">About ZoroHub</a><a href="contact.html">Contact</a><a href="cart.html">Your cart</a></div>`;
+  const backdrop = document.createElement("div");
+  backdrop.className = "menu-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.append(drawer, backdrop);
+
+  const setMenu = open => {
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    drawer.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("menu-open", open);
+  };
+  menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+  drawer.querySelector(".menu-close").addEventListener("click", () => setMenu(false));
+  backdrop.addEventListener("click", () => setMenu(false));
+  drawer.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
 
   const search = document.createElement("form");
   search.className = "site-search";
@@ -196,6 +243,20 @@ function renderShop() {
   if (!form || !list) return;
 
   const filters = getFiltersFromUrl();
+  const title = $("#collection-title");
+  const description = $("#collection-description");
+  const tabs = $("#collection-tabs");
+  const selectedCategory = categories.find(category => category.id === filters.category);
+  if (title) title.textContent = selectedCategory ? selectedCategory.name : "All Accessories";
+  if (description) {
+    description.textContent = selectedCategory
+      ? `Explore ${selectedCategory.name.toLocaleLowerCase()} selected for everyday use, with clear compatibility details and quick ordering.`
+      : "Browse phone, charging, audio, laptop and car accessories in one clean collection.";
+  }
+  if (tabs) {
+    tabs.innerHTML = `<a href="shop.html" class="${filters.category ? "" : "is-active"}">All</a>` +
+      categories.map(category => `<a href="shop.html?category=${encodeURIComponent(category.id)}" class="${filters.category === category.id ? "is-active" : ""}">${escapeHTML(category.name)}</a>`).join("");
+  }
   const setRadio = (name, value) => {
     const input = Array.from(form.querySelectorAll(`[name="${name}"]`)).find(option => option.value === value);
     if (input) input.checked = true;
@@ -429,28 +490,9 @@ function initTilt() {
   });
 }
 
-function initCursorGlow() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const cursor = document.createElement("div");
-  cursor.className = "cursor-glow";
-  cursor.setAttribute("aria-hidden", "true");
-  cursor.innerHTML = `<span></span><i></i>`;
-  document.body.appendChild(cursor);
-  document.addEventListener("pointermove", event => {
-    cursor.style.setProperty("--cursor-x", `${event.clientX}px`);
-    cursor.style.setProperty("--cursor-y", `${event.clientY}px`);
-    cursor.classList.add("is-active");
-  }, { passive: true });
-  document.addEventListener("pointerover", event => {
-    if (event.target.closest("a, button, input, textarea, select, summary")) cursor.classList.add("is-hovering");
-    else cursor.classList.remove("is-hovering");
-  }, { passive: true });
-}
-
 initLoadingScreen();
 initReveal();
 initCountUps();
-initCursorGlow();
 
 const newsletter = $("#nl");
 if (newsletter) newsletter.onsubmit = event => {
