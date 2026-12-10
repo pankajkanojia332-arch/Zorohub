@@ -6,6 +6,6 @@
     "node": ">=18"
   },
   "scripts": {
-    "check": "node --check api/create-order.js && node --check api/verify-payment.js && node --check api/customer/orders.js && node --check api/admin/orders.js && node --check api/admin/customers.js && node --check api/admin/products.js && node --check api/public/products.js && node --check api/lib/http.js && node --check api/lib/catalog.js && node --check api/lib/supabase.js && node --check api/lib/razorpay.js"
+    "check": "node --check api/create-order.js && node --check api/verify-payment.js && node --check api/customer/orders.js && node --check api/admin/orders.js && node --check api/admin/customers.js && node --check api/admin/products.js && node --check api/public/products.js && node --check api/lib/http.js && node --check api/lib/catalog.js && node --check api/lib/supabase.js && node --check api/lib/razorpay.js && node --check api/lib/woocommerce.js"
   }
 }

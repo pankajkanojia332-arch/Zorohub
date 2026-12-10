@@ -2,13 +2,16 @@ const { sendJson, handleOptions, requireMethod, bearerToken } = require("./lib/h
 const { validateItems } = require("./lib/catalog");
 const { createRazorpayOrder } = require("./lib/razorpay");
 const { supabaseFetch, userFromToken } = require("./lib/supabase");
+const woocommerce = require("./lib/woocommerce");
 
 module.exports = async function handler(req, res) {
   if (handleOptions(req, res)) return;
   if (!requireMethod(req, res, "POST")) return;
   try {
     const { items: rawItems, customer = {} } = req.body || {};
-    const { items, total } = validateItems(rawItems);
+    const { items, total } = woocommerce.isConfigured()
+      ? await woocommerce.validateItems(rawItems)
+      : validateItems(rawItems);
     if (!customer.name || !customer.email || !customer.phone || !customer.address || !customer.pincode) {
       return sendJson(res, 400, { error: "Complete customer details are required" });
     }

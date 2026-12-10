@@ -2,6 +2,7 @@ create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),
   razorpay_order_id text unique not null,
   razorpay_payment_id text,
+  woo_order_id text,
   user_id uuid,
   customer jsonb not null,
   items jsonb not null,
@@ -16,6 +17,8 @@ create table if not exists public.orders (
 );
 
 alter table public.orders enable row level security;
+alter table public.orders add column if not exists woo_order_id text;
+alter table public.orders add column if not exists fulfillment_error text;
 
 create index if not exists orders_user_id_idx on public.orders(user_id);
 create index if not exists orders_created_at_idx on public.orders(created_at desc);

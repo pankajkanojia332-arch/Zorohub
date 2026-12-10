@@ -36,6 +36,10 @@ The admin dashboard can add/delete products and upload product photos to the
 `product-images` Supabase Storage bucket. Public storefront products are loaded
 from `/api/public/products`.
 
+WooCommerce backend integration is optional. Set `WOOCOMMERCE_URL`,
+`WOOCOMMERCE_CONSUMER_KEY`, and `WOOCOMMERCE_CONSUMER_SECRET` in Vercel to
+fetch products from WooCommerce and create fulfillment orders after payment.
+
 Customer checkout requires a verified Gmail and verified Indian phone number.
 Supabase Auth must have email OTP enabled and a phone SMS provider (for example,
 Twilio) configured. The account page sends a Gmail OTP first, then a phone OTP.
